@@ -7,7 +7,7 @@
 
 class Statement;
 
-class Program {
+class Program {//指令与变量的总管理器
  public:
   Program();
 
@@ -18,7 +18,7 @@ class Program {
   void list() const;
   void clear();
 
-  void execute(Statement* stmt);
+  void execute(const Statement* stmt);//函数里面接具体的statement.execute()
 
   int getPC() const noexcept;
   void changePC(int line);

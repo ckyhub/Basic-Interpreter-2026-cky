@@ -29,3 +29,4 @@ int TokenStream::size() const { return tokens_.size(); }
 void TokenStream::push(Token&& token) { tokens_.push_back(std::move(token)); }
 
 const std::vector<Token>& TokenStream::data() const { return tokens_; }
+//实现了一个更好用的token序列类

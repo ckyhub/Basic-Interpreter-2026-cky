@@ -2,6 +2,7 @@
 #include "include/Recorder.hpp"
 #include <memory>
 #include <iostream>
+#include <algorithm>
 
   //noexcept表示函数异常时不会抛出异常，而是返回特殊值
   //插入指令，如果指令行号已经存在，则覆盖
@@ -41,7 +42,10 @@ void Recorder::printLines() const
 //查找下一行的行号
 int Recorder::nextLine(int line) const noexcept
 {
-    auto it = recorder_table.find(line);
-    it++;
-    return it->first;
+    auto it = std::upper_bound(recorder_table.begin(), recorder_table.end(), line,
+    [](const auto& pair, int key) {return pair.first < key;}
+    );
+
+    if (it == recorder_table.end()) return -1;
+    else return it->first;
 }

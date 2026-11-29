@@ -7,6 +7,7 @@
 
 #include "utils/Error.hpp"
 
+//将字符串转换为TokenType类型
 const std::unordered_map<std::string, TokenType> TABLE = {
     {"LET", TokenType::LET},     {"PRINT", TokenType::PRINT},
     {"INPUT", TokenType::INPUT}, {"END", TokenType::END},
@@ -16,9 +17,9 @@ const std::unordered_map<std::string, TokenType> TABLE = {
     {"CLEAR", TokenType::CLEAR}, {"QUIT", TokenType::QUIT},
     {"HELP", TokenType::HELP}};
 
-bool isOverflow(const std::string& digits, bool negative) {
+bool isOverflow(const std::string& digits, bool negative) {//判断数字的绝对值有没有超出int范围
   constexpr long long max_limit = std::numeric_limits<int>::max();
-  return negative ? std::stol(digits) > max_limit
+  return negative ? std::stol(digits) > max_limit//字符串转long
                   : std::stol(digits) > max_limit + 1;
 }
 

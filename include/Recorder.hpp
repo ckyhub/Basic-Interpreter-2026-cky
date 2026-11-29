@@ -21,6 +21,6 @@ class Recorder {
 
  private:
   // TODO.
-  std::map<int, std::unique_ptr<Statement>> recorder_table;//内部指令存储列表
+  std::map<int, std::unique_ptr<Statement>> recorder_table;//内部可直接执行的指令存储列表
   //类模板std::unique_ptr加管理的对象Statement
 };
