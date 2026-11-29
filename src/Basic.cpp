@@ -20,24 +20,29 @@ int main() {
     }
     try {
       // TODO: The main function.
-      TokenStream&& current_ts = lexer.tokenize(line);
-      const Token* instruct_kind = current_ts.get();
-      TokenType kind = instruct_kind->type;
-      if (kind == TokenType::RUN || kind == TokenType::LIST )
+      TokenStream current_ts = lexer.tokenize(line);
+      const Token* first = current_ts.peek();
+      if (!first) {
+        continue;  // 例如只输入了空格
+      }
+      const TokenType kind = first->type;
+            
       if (kind == TokenType::QUIT) exit(0);
-      else if (kind == TokenType::HELP) 
-        std::cout << "所有支持的命令及其用法" << '\n';
-      else if (kind == TokenType::CLEAR) 
-      {
-
-      }
-      else if (kind == TokenType::UNKNOWN)
-      {
-
-      }
+      else if (kind == TokenType::HELP) std::cout << "所有支持的命令及其用法" << '\n';
+      else if (kind == TokenType::CLEAR) program.clear();
+      else if (kind == TokenType::LIST) program.list();
+      else if (kind == TokenType::RUN) program.run();
       else 
       {
-
+        ParsedLine tmp = parser.parseLine(current_ts, line);
+        if (tmp.getLine().has_value())
+        {
+          int line_num = tmp.getLine().value();
+          if (tmp.getStatement() == nullptr)
+            program.removeStmt(line_num);
+          else program.addStmt(line_num, tmp.getStatement());
+        }
+        else program.execute(tmp.getStatement());
       }
     }
     catch (const BasicError& e) {

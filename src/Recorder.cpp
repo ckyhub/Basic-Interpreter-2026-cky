@@ -8,7 +8,7 @@
   //插入指令，如果指令行号已经存在，则覆盖
 void Recorder::add(int line, Statement* stmt)
 {
-    recorder_table[line] = static_cast<std::unique_ptr<Statement>>(stmt);
+    recorder_table[line] = stmt;
 }
 void Recorder::remove(int line)
 {
@@ -36,7 +36,7 @@ void Recorder::printLines() const
 {
     for (auto it = recorder_table.begin(); it !=  recorder_table.end(); ++it)
     {
-        std::cout << it->first << ' ' << *it->second << '\n';
+        std::cout << it->first << ' ' << it->second->text() << '\n';
     }
 }
 //查找下一行的行号
