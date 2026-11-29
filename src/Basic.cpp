@@ -40,7 +40,7 @@ int main() {
           int line_num = tmp.getLine().value();
           if (tmp.getStatement() == nullptr)
             program.removeStmt(line_num);
-          else program.addStmt(line_num, tmp.getStatement());
+          else program.addStmt(line_num, tmp.fetchStatement());
         }
         else program.execute(tmp.getStatement());
       }

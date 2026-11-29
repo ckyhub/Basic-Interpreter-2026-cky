@@ -40,7 +40,8 @@ void Recorder::printLines() const
 {
     for (auto it = recorder_table.begin(); it !=  recorder_table.end(); ++it)
     {
-        std::cout << it->first << ' ' << it->second->text() << '\n';
+        //debug：输出规范
+        std::cout << it->second->text() << '\n';
     }
 }
 //查找下一行的行号
