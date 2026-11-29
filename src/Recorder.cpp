@@ -1,9 +1,13 @@
 // TODO: Imply interfaces declared in the Recorder.hpp.
-#include "include/Recorder.hpp"
+#include "Recorder.hpp"
 #include <memory>
 #include <iostream>
 #include <algorithm>
 
+Recorder::~Recorder()
+{
+    for (auto it = recorder_table.begin(); it != recorder_table.end(); ++it) delete it->second;
+}
   //noexcept表示函数异常时不会抛出异常，而是返回特殊值
   //插入指令，如果指令行号已经存在，则覆盖
 void Recorder::add(int line, Statement* stmt)
@@ -43,7 +47,7 @@ void Recorder::printLines() const
 int Recorder::nextLine(int line) const noexcept
 {
     auto it = std::upper_bound(recorder_table.begin(), recorder_table.end(), line,
-    [](const auto& pair, int key) {return pair.first < key;}
+    [](int key, const auto& pair) {return key < pair.first;}
     );
 
     if (it == recorder_table.end()) return -1;

@@ -1,5 +1,5 @@
 // TODO: Imply interfaces declared in the Program.hpp.
-#include "include/Program.hpp"
+#include "Program.hpp"
 
 Program::Program(): programCounter_(0), programEnd_(true) {}
 

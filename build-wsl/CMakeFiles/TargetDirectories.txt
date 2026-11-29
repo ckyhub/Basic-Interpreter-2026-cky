@@ -1,0 +1,5 @@
+/home/lenovocky/cpp-sourcefile/huge-homework/Basic-Interpreter-2026/build-wsl/CMakeFiles/code.dir
+/home/lenovocky/cpp-sourcefile/huge-homework/Basic-Interpreter-2026/build-wsl/CMakeFiles/attached_test.dir
+/home/lenovocky/cpp-sourcefile/huge-homework/Basic-Interpreter-2026/build-wsl/CMakeFiles/scope_test.dir
+/home/lenovocky/cpp-sourcefile/huge-homework/Basic-Interpreter-2026/build-wsl/CMakeFiles/edit_cache.dir
+/home/lenovocky/cpp-sourcefile/huge-homework/Basic-Interpreter-2026/build-wsl/CMakeFiles/rebuild_cache.dir
