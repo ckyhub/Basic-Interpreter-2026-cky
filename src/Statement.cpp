@@ -36,7 +36,8 @@ void INPUTStatement::execute(VarState& state, Program&) const
 {
     std::cout << " ? ";
     int tmp;
-    std::cin >> tmp;
+    //debug:std::cin >> tmp;
+    while (!std::cin >> tmp) throw BasicError("INVALID NUMBER");
     state.setValue(variable, tmp);
 }
 

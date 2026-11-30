@@ -11,7 +11,8 @@
 int main() {
   Lexer lexer;
   Parser parser;
-  Program program;//前三个类的声明
+  Program program;//包含一个Recorder与一个Varstate对象
+  //前三个类的声明并且声明对象
 
   std::string line;
   while (std::getline(std::cin, line)) {//读入一行直到EOF

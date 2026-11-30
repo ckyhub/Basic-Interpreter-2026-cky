@@ -1,5 +1,6 @@
 // TODO: Imply interfaces declared in the Program.hpp.
 #include "Program.hpp"
+#include "utils/Error.hpp"
 
 Program::Program(): programCounter_(0), programEnd_(true) {}
 
@@ -14,8 +15,9 @@ void Program::removeStmt(int line)
 
 void Program::run()
 {
-    programEnd_ = true;
-    while (programEnd_ == true)
+    //debug:true -> false
+    programEnd_ = false;
+    while (programEnd_ == false)
     {
         programCounter_ = recorder_.nextLine(programCounter_);
         if (programCounter_ == -1) break;
@@ -46,7 +48,9 @@ int Program::getPC() const noexcept
 }
 void Program::changePC(int line)
 {
-    Program::programCounter_ = line;
+    //debug:加上报错处理
+    if (!recorder_.hasLine(line)) throw BasicError("LINE NUMBER ERROR");
+    else Program::programCounter_ = line;
 }
 void Program::programEnd()
 {
