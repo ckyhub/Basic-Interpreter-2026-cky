@@ -1,3 +1,14 @@
+//以下是DeepSeek以及ChatGPT的对话记录
+// https://chat.deepseek.com/share/99iqg841ds3h2g67ux
+// https://chat.deepseek.com/share/ip58n069gdh89aut2f
+// https://chat.deepseek.com/share/4joeenk53d737sump4
+// https://chatgpt.com/s/cx_6b0d8d543b6c8191a8797358e7348601
+// https://chatgpt.com/s/cx_6b0d8d59c9708191aa9875b17d94666b
+// https://chatgpt.com/s/cx_6b0d8d5dc96c8191b5ac7ad19d7ece99
+// https://chatgpt.com/s/cx_6b0d8d62ee008191af60c9478d22f9b8
+// https://chatgpt.com/s/cx_6b0d8d66e9488191ad4d8bbc6d81dd4a
+// https://chatgpt.com/share/6b0d8eea-31c0-83ea-b879-fd6351dd625c
+// https://chatgpt.com/share/6b0d8f0e-f1a8-83ea-83af-32b1cd36ad8b
 #include <iostream>
 #include <memory>
 #include <string>
