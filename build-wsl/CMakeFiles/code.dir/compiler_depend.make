@@ -860,6 +860,7 @@ CMakeFiles/code.dir/src/Program.cpp.o: /home/lenovocky/cpp-sourcefile/huge-homew
   /home/lenovocky/cpp-sourcefile/huge-homework/Basic-Interpreter-2026/include/Recorder.hpp \
   /home/lenovocky/cpp-sourcefile/huge-homework/Basic-Interpreter-2026/include/Statement.hpp \
   /home/lenovocky/cpp-sourcefile/huge-homework/Basic-Interpreter-2026/include/VarState.hpp \
+  /home/lenovocky/cpp-sourcefile/huge-homework/Basic-Interpreter-2026/include/utils/Error.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \
@@ -964,6 +965,7 @@ CMakeFiles/code.dir/src/Program.cpp.o: /home/lenovocky/cpp-sourcefile/huge-homew
   /usr/include/c++/15/pstl/execution_defs.h \
   /usr/include/c++/15/pstl/glue_memory_defs.h \
   /usr/include/c++/15/pstl/pstl_config.h \
+  /usr/include/c++/15/stdexcept \
   /usr/include/c++/15/string \
   /usr/include/c++/15/string_view \
   /usr/include/c++/15/tuple \

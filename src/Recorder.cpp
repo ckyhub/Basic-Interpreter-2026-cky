@@ -12,11 +12,15 @@ Recorder::~Recorder()
   //插入指令，如果指令行号已经存在，则覆盖
 void Recorder::add(int line, Statement* stmt)
 {
+    //debug:覆盖的时候要释放原内存
+    if (recorder_table.find(line) != recorder_table.end()) delete recorder_table[line];
     recorder_table[line] = stmt;
 }
 void Recorder::remove(int line)
 {
-    //if (recorder_table.find(line) == recorder_table.end()) return;
+    //debug：先检查是否存在，释放指针的内存
+    if (recorder_table.find(line) == recorder_table.end()) return;
+    delete recorder_table[line];
     recorder_table.erase(line);
 }
 //取出对应行号的指令内容
@@ -34,6 +38,8 @@ bool Recorder::hasLine(int line) const noexcept
 //清除所有行
 void Recorder::clear() noexcept
 {
+    //debug:先释放指针
+    for (auto it = recorder_table.begin(); it != recorder_table.end(); ++it) delete it->second;
     recorder_table.clear();
 }
 void Recorder::printLines() const

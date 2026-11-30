@@ -31,14 +31,24 @@ void PRINTStatement::execute(VarState& state, Program&) const
     std::cout << tmp << '\n';
 }
 
-
+//debug：处理不符合要求
 void INPUTStatement::execute(VarState& state, Program&) const
 {
     std::cout << " ? ";
-    int tmp;
-    //debug:std::cin >> tmp;
-    while (!std::cin >> tmp) throw BasicError("INVALID NUMBER");
-    state.setValue(variable, tmp);
+    std::string line;
+
+    while (std::getline(std::cin, line)) {
+        std::istringstream input(line);
+        int value;
+        char extra;
+
+        if ((input >> value) && !(input >> extra)) {
+            state.setValue(variable, value);
+            return;
+        }
+
+        std::cout << "INVALID NUMBER\n ? ";
+    }
 }
 
 

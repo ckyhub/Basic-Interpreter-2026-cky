@@ -175,4 +175,6 @@ CMakeFiles/code.dir/src/Program.cpp.o: \
  /usr/include/c++/15/bits/hashtable.h \
  /usr/include/c++/15/bits/hashtable_policy.h \
  /usr/include/c++/15/bits/enable_special_members.h \
- /usr/include/c++/15/utility /usr/include/c++/15/bits/stl_relops.h
+ /usr/include/c++/15/utility /usr/include/c++/15/bits/stl_relops.h \
+ /home/lenovocky/cpp-sourcefile/huge-homework/Basic-Interpreter-2026/include/utils/Error.hpp \
+ /usr/include/c++/15/stdexcept

@@ -13,17 +13,23 @@ void Program::removeStmt(int line)
     Program::recorder_.remove(line);
 }
 
+//debug：异常时先reset
 void Program::run()
 {
-    //debug:true -> false
     programEnd_ = false;
-    while (programEnd_ == false)
-    {
-        programCounter_ = recorder_.nextLine(programCounter_);
-        if (programCounter_ == -1) break;
-        const Statement* p = recorder_.get(programCounter_);
-        execute(p);   
+
+    try {
+        while (!programEnd_) {
+            programCounter_ = recorder_.nextLine(programCounter_);
+            if (programCounter_ == -1) break;
+            const Statement* p = recorder_.get(programCounter_);
+            execute(p);
+        }
+    } catch (const BasicError& e) {
+        resetAfterRun();
+        throw;
     }
+
     resetAfterRun();
 }
 void Program::list() const
@@ -32,10 +38,10 @@ void Program::list() const
 }
 void Program::clear()
 {
-    resetAfterRun();
-    Program::recorder_.clear();
-    Program::vars_.clear();
+    recorder_.clear();
+    vars_.clear();
 }
+
 
 void Program::execute(const Statement* stmt)//函数里面接具体的statement.execute()
 {

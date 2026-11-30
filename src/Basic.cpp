@@ -7,7 +7,7 @@
 #include "Program.hpp"
 #include "Token.hpp"
 #include "utils/Error.hpp"
-
+ 
 int main() {
   Lexer lexer;
   Parser parser;

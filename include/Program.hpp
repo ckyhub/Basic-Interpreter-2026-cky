@@ -27,7 +27,7 @@ class Program {//指令与变量的总管理器
  private:
   Recorder recorder_;
   VarState vars_;
-  int programCounter_;
+  int programCounter_ = 0;
   bool programEnd_;
 
   void resetAfterRun() noexcept;
