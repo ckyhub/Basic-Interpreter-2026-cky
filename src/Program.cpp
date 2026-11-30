@@ -17,6 +17,7 @@ void Program::removeStmt(int line)
 void Program::run()
 {
     programEnd_ = false;
+    programCounter_ = 0;
 
     try {
         while (!programEnd_) {
@@ -56,7 +57,8 @@ void Program::changePC(int line)
 {
     //debug:加上报错处理
     if (!recorder_.hasLine(line)) throw BasicError("LINE NUMBER ERROR");
-    else Program::programCounter_ = line;
+    //debug:兼容上面的run
+    else Program::programCounter_ = line - 1;
 }
 void Program::programEnd()
 {

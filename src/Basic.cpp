@@ -28,7 +28,12 @@ int main() {
       }
       const TokenType kind = first->type;
             
-      if (kind == TokenType::QUIT) exit(0);
+      if (kind == TokenType::QUIT)
+      {
+        //debug：QUIT时没有释放内存
+        program.clear();
+        exit(0);
+      }
       else if (kind == TokenType::HELP) std::cout << "所有支持的命令及其用法" << '\n';
       else if (kind == TokenType::CLEAR) program.clear();
       else if (kind == TokenType::LIST) program.list();

@@ -88,7 +88,7 @@ private:
 
 public:
   IFStatement(Expression* leftExpr, Expression* rightExpr, char opt, int targetLine, const std::string& originLine)
-  : left_exp(leftExpr), right_exp(right_exp), option(opt), goto_line(targetLine), Statement(originLine) {} 
+  : left_exp(leftExpr), right_exp(rightExpr), option(opt), goto_line(targetLine), Statement(originLine) {} //debug:修复了额一个笔误
   ~IFStatement() override;
 
   IFStatement(const IFStatement&) = delete;
