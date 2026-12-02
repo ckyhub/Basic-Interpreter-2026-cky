@@ -2,6 +2,7 @@
 
 #include <memory>
 #include <string>
+#include <utility>
 
 #include "Expression.hpp"
 
@@ -21,6 +22,8 @@ class Statement {//一条可以直接执行的语句（更正：一条原始的�
   std::string source_;//存储指定的原文
 };
 
+using StatementPtr = std::shared_ptr<const Statement>;
+
 // TODO: Other statement types derived from Statement, e.g., GOTOStatement,
 // LetStatement, etc.
 
@@ -28,11 +31,12 @@ class LETStatement : public Statement
 {
 private:
   std::string var_to_change;
-  Expression *exp_;
+  ExpressionPtr exp_;
 
 public:
-  LETStatement(std::string varName, Expression* expr, const std::string& originLine): var_to_change(varName), exp_(expr), Statement(originLine){} 
-  ~LETStatement() override;
+  LETStatement(std::string varName, ExpressionPtr expr,
+               const std::string& originLine)
+      : Statement(originLine), var_to_change(varName), exp_(std::move(expr)) {}
 
   LETStatement(const LETStatement&) = delete;
   LETStatement& operator=(const LETStatement&) = delete;
@@ -42,11 +46,11 @@ public:
 class PRINTStatement : public Statement
 {
 private:
-  Expression *exp_;
+  ExpressionPtr exp_;
 
 public:
-  PRINTStatement(Expression* expr, const std::string& originLine): exp_(expr), Statement(originLine){} 
-  ~PRINTStatement() override;
+  PRINTStatement(ExpressionPtr expr, const std::string& originLine)
+      : Statement(originLine), exp_(std::move(expr)) {}
 
   PRINTStatement(const PRINTStatement&) = delete;
   PRINTStatement& operator=(const PRINTStatement&) = delete;
@@ -81,15 +85,16 @@ public:
 class IFStatement : public Statement
 {
 private:
-  Expression *left_exp;
-  Expression *right_exp;
+  ExpressionPtr left_exp;
+  ExpressionPtr right_exp;
   char option;
   int goto_line;
 
 public:
-  IFStatement(Expression* leftExpr, Expression* rightExpr, char opt, int targetLine, const std::string& originLine)
-  : left_exp(leftExpr), right_exp(rightExpr), option(opt), goto_line(targetLine), Statement(originLine) {} //debug:修复了额一个笔误
-  ~IFStatement() override;
+  IFStatement(ExpressionPtr leftExpr, ExpressionPtr rightExpr, char opt,
+              int targetLine, const std::string& originLine)
+      : Statement(originLine), left_exp(std::move(leftExpr)),
+        right_exp(std::move(rightExpr)), option(opt), goto_line(targetLine) {}
 
   IFStatement(const IFStatement&) = delete;
   IFStatement& operator=(const IFStatement&) = delete;

@@ -18,7 +18,7 @@ Parser 接收 `Lexer` 生成的 `TokenStream`，并将词法单元转换为语�
 class ParsedLine {
 private:
     std::optional<int> line_number_;
-    Statement *statement_;
+    StatementPtrstatement_;
 
 public:
     ParsedLine();
@@ -26,9 +26,9 @@ public:
 
     void setLine(int line);
     std::optional<int> getLine();
-    void setStatement(Statement *stmt);
-    Statement *getStatement() const;
-    Statement *fetchStatement();
+    void setStatement(StatementPtrstmt);
+    StatementPtrgetStatement() const;
+    StatementPtrfetchStatement();
 };
 
 class Parser {
@@ -37,18 +37,18 @@ public:
 
 private:
     // 语句解析分发：TokenStream 依旧通过引用传递，内部获取 Token 时使用指针
-    Statement *parseStatement(TokenStream& tokens, const std::string& originLine) const;
-    Statement *parseLet(TokenStream& tokens, const std::string& originLine) const;
-    Statement *parsePrint(TokenStream& tokens, const std::string& originLine) const;
-    Statement *parseInput(TokenStream& tokens, const std::string& originLine) const;
-    Statement *parseGoto(TokenStream& tokens, const std::string& originLine) const;
-    Statement *parseIf(TokenStream& tokens, const std::string& originLine) const;
-    Statement *parseRem(TokenStream& tokens, const std::string& originLine) const;
-    Statement *parseEnd(TokenStream& tokens, const std::string& originLine) const;
+    StatementPtrparseStatement(TokenStream& tokens, const std::string& originLine) const;
+    StatementPtrparseLet(TokenStream& tokens, const std::string& originLine) const;
+    StatementPtrparsePrint(TokenStream& tokens, const std::string& originLine) const;
+    StatementPtrparseInput(TokenStream& tokens, const std::string& originLine) const;
+    StatementPtrparseGoto(TokenStream& tokens, const std::string& originLine) const;
+    StatementPtrparseIf(TokenStream& tokens, const std::string& originLine) const;
+    StatementPtrparseRem(TokenStream& tokens, const std::string& originLine) const;
+    StatementPtrparseEnd(TokenStream& tokens, const std::string& originLine) const;
 
     // 表达式解析
-    Expression *parseExpression(TokenStream& tokens) const;
-    Expression *parseExpression(TokenStream& tokens, int precedence) const;
+    ExpressionPtrparseExpression(TokenStream& tokens) const;
+    ExpressionPtrparseExpression(TokenStream& tokens, int precedence) const;
 
     int getPrecedence(TokenType op) const;
     int parseLiteral(const Token* token) const;

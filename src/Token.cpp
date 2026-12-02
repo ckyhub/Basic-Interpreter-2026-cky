@@ -3,16 +3,16 @@
 TokenStream::TokenStream(std::vector<Token>&& tokens)
     : tokens_(std::move(tokens)), cursor_(0) {}
 
-const Token* TokenStream::peek() const {
+std::optional<Token> TokenStream::peek() const {
   if (cursor_ >= tokens_.size()) {
-    return nullptr;
+    return std::nullopt;
   }
-  return &tokens_[cursor_];
+  return tokens_[cursor_];
 }
 
-const Token* TokenStream::get() {
-  const Token* current = peek();
-  if (current != nullptr) {
+std::optional<Token> TokenStream::get() {
+  auto current = peek();
+  if (current) {
     ++cursor_;
   }
   return current;

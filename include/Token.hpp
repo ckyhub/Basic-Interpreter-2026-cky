@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -48,8 +49,8 @@ class TokenStream {//一个原始语句形成的token流
   TokenStream() = default;//生成显示默认构造函数
   explicit TokenStream(std::vector<Token>&& tokens);//显示复制构造函数（用&&节省时间、空间）
 
-  const Token* peek() const;//查看当前cursor_指向的token,但是不移动cursor_（peek窥视，不消费？？）
-  const Token* get();//查看当前cursor_指向的token,移动cursor_
+  std::optional<Token> peek() const;//查看当前cursor_指向的token,但是不移动cursor_（peek窥视，不消费？？）
+  std::optional<Token> get();//查看当前cursor_指向的token,移动cursor_
   bool empty() const;//还有没有未读的token
   void reset();//重置cusor_ = 0
 

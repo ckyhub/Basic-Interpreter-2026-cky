@@ -1,5 +1,7 @@
 #include "Expression.hpp"
 
+#include <utility>
+
 #include "VarState.hpp"
 #include "utils/Error.hpp"
 
@@ -14,14 +16,9 @@ int VariableExpression::evaluate(const VarState& state) const {
   return state.getValue(name_);
 }
 
-CompoundExpression::CompoundExpression(Expression* left, char op,
-                                       Expression* right)
-    : left_(left), right_(right), op_(op) {}
-
-CompoundExpression::~CompoundExpression() {
-  delete left_;
-  delete right_;
-}
+CompoundExpression::CompoundExpression(ExpressionPtr left, char op,
+                                       ExpressionPtr right)
+    : left_(std::move(left)), right_(std::move(right)), op_(op) {}
 
 int CompoundExpression::evaluate(const VarState& state) const {
   int lhs = left_->evaluate(state);

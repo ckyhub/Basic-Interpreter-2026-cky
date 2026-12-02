@@ -32,20 +32,20 @@ int main() {
     }
     try {
       // TODO: The main function.
-      TokenStream current_ts = lexer.tokenize(line);
-      const Token* first = current_ts.peek();
+      TokenStream current_ts = lexer.tokenize(line);//切出当前的token流
+      const auto first = current_ts.peek();//先peek第一个token
       if (!first) {
         continue;  // 例如只输入了空格
       }
       const TokenType kind = first->type;
             
-      if (kind == TokenType::QUIT)
-      {
-        //debug：QUIT时没有释放内存
-        program.clear();
-        exit(0);
+      if (kind == TokenType::QUIT) return 0;//智能指针自动释放
+      else if (kind == TokenType::HELP) {
+        std::cout << "RUN 执行程序，LIST 列出程序，CLEAR 清除程序和变量，"
+                     "QUIT 退出，HELP 显示帮助\n"
+                     "程序语句：REM、LET、PRINT、INPUT、END、GOTO、IF\n"
+                     "LET、PRINT、INPUT 可以直接执行\n";
       }
-      else if (kind == TokenType::HELP) std::cout << "所有支持的命令及其用法" << '\n';
       else if (kind == TokenType::CLEAR) program.clear();
       else if (kind == TokenType::LIST) program.list();
       else if (kind == TokenType::RUN) program.run();

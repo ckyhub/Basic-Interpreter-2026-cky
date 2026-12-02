@@ -11,6 +11,8 @@ class Expression {//一个表达树上面的节点
   virtual int evaluate(const VarState& state) const = 0;
 };
 
+using ExpressionPtr = std::unique_ptr<Expression>;
+
 class ConstExpression : public Expression {//节点为constexp
  public:
   explicit ConstExpression(int value);
@@ -33,12 +35,11 @@ class VariableExpression : public Expression {
 
 class CompoundExpression : public Expression {
  public:
-  CompoundExpression(Expression* left, char op, Expression* right);
-  ~CompoundExpression();
+  CompoundExpression(ExpressionPtr left, char op, ExpressionPtr right);
   int evaluate(const VarState& state) const override;
 
  private:
-  Expression* left_;//左节点的地址
-  Expression* right_;//右节点的地址
+  ExpressionPtr left_;//左节点的地址
+  ExpressionPtr right_;//右节点的地址
   char op_;//运算符号
 };

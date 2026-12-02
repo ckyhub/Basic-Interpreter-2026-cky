@@ -25,7 +25,7 @@ public:
 	Program();
 
 	// 添加一行程序。
-	void addStmt(int line, Statement* stmt); 
+	void addStmt(int line, StatementPtr stmt); 
 
 	// 删除行号对应的语句。
 	void removeStmt(int line);                 
@@ -40,7 +40,7 @@ public:
 	void clear(); 
 
 	// 执行一条语句
-	void execute(Statement* stmt); 
+	void execute(StatementPtr stmt); 
 
 	// 获取当前行号，RUN 期间有效
 	int getPC() const noexcept; 

@@ -2,11 +2,13 @@
 #include "Program.hpp"
 #include "utils/Error.hpp"
 
+#include <utility>
+
 Program::Program(): programCounter_(0), programEnd_(true) {}
 
-void Program::addStmt(int line, Statement* stmt)
+void Program::addStmt(int line, StatementPtr stmt)
 {
-    Program::recorder_.add(line, stmt);
+    Program::recorder_.add(line, std::move(stmt));
 }
 void Program::removeStmt(int line)
 {
@@ -23,7 +25,7 @@ void Program::run()
         while (!programEnd_) {
             programCounter_ = recorder_.nextLine(programCounter_);
             if (programCounter_ == -1) break;
-            const Statement* p = recorder_.get(programCounter_);
+            const auto p = recorder_.get(programCounter_);
             execute(p);
         }
     } catch (const BasicError& e) {
@@ -44,7 +46,7 @@ void Program::clear()
 }
 
 
-void Program::execute(const Statement* stmt)//函数里面接具体的statement.execute()
+void Program::execute(const StatementPtr& stmt)//函数里面接具体的statement.execute()
 {
     stmt->execute(vars_, *this);
 }

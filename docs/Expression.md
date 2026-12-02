@@ -50,11 +50,11 @@ public:
 ```cpp
 class CompoundExpression : public Expression {
 private:
-    Expression *left_; // 左子表达式
-    Expression *right_; // 右子表达式
+    ExpressionPtrleft_; // 左子表达式
+    ExpressionPtrright_; // 右子表达式
     char op_; // 运算符（+、-、*、/）
 public:
-    CompoundExpression(Expression *left, char op, Expression *right);
+    CompoundExpression(ExpressionPtrleft, char op, ExpressionPtrright);
     ~CompoundExpression();
     int evaluate(const VarState& state) const;
 }
