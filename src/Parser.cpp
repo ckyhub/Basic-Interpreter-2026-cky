@@ -28,20 +28,17 @@ ParsedLine Parser::parseLine(TokenStream& tokens,
   const auto firstToken = tokens.peek();
   if (firstToken && firstToken->type == TokenType::NUMBER) {
     // 解析行号
-    const int lineNumber = parseLiteral(firstToken);
-    if (lineNumber <= 0) throw BasicError("LINE NUMBER ERROR");
-    result.setLine(lineNumber);
+    result.setLine(parseLiteral(firstToken));
     tokens.get();  // 消费行号token
-
-    // 如果只有行号，表示删除该行
-    if (tokens.empty()) {
-      return result;
-    }
   }
 
-  // 解析语句
-  result.setStatement(parseStatement(tokens, originLine));
-
+  const auto lineNumber = result.getLine();
+  if (!lineNumber || !tokens.empty()) {
+    result.setStatement(parseStatement(tokens, originLine));
+  }
+  if (lineNumber && *lineNumber <= 0) {
+    throw BasicError("LINE NUMBER ERROR");
+  }
   return result;
 }
 
